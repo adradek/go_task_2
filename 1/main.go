@@ -10,8 +10,8 @@
 // complex64
 // ```
 // 2. Определяет тип каждой переменной и выводит его на экран.
-//============================done=============================
 // 3. Преобразует все переменные в строковый тип и объединяет их в одну строку.
+//============================ Done =============================
 // 4. Преобразовать эту строку в срез рун.
 // 5. Захэшировать этот срез рун SHA256, добавив в середину соль "go-2024" и вывести результат.
 
@@ -32,7 +32,10 @@
 
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"strings"
+)
 
 func main() {
 	var d, o, h = 100, 0o100, 0x100
@@ -48,6 +51,14 @@ func main() {
 
 func detectType(arg any) string {
 	return fmt.Sprintf("%T", arg)
+}
+
+func stringContainer(delimiter string, args ...any) string {
+	strValues := make([]string, 0, len(args))
+	for _, v := range args {
+		strValues = append(strValues, fmt.Sprint(v))
+	}
+	return strings.Join(strValues, delimiter)
 }
 
 // func containIntoString(args ...any) {

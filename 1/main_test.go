@@ -25,3 +25,29 @@ func TestDetectType(t *testing.T) {
 		})
 	}
 }
+
+func TestStringContainer(t *testing.T) {
+	tests := []struct {
+		name      string
+		delimiter string
+		values    []any
+		want      string
+	}{
+		{name: "two ints", delimiter: "", values: []any{1, 2}, want: "12"},
+		{name: "nothing", delimiter: "", values: []any{}, want: ""},
+		{name: "two floats", delimiter: "", values: []any{3.1415, 2.7182}, want: "3.14152.7182"},
+		{name: "complex, string and float", delimiter: "", values: []any{complex64(1i), "Phone", 1.111e1}, want: "(0+1i)Phone11.11"},
+		{name: "fibonaci via comma", delimiter: ", ", values: []any{1, 1, 2, 3, 5, 8, 13}, want: "1, 1, 2, 3, 5, 8, 13"},
+		{name: "booleans", delimiter: "", values: []any{true, false}, want: "truefalse"},
+		{name: "one element with delimiter", delimiter: "-", values: []any{1828}, want: "1828"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := stringContainer(test.delimiter, test.values...)
+			if got != test.want {
+				t.Errorf("expected: %q, got: %q", test.want, got)
+			}
+		})
+	}
+}
