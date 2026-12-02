@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 func TestDetectType(t *testing.T) {
 	tests := []struct {
@@ -47,6 +50,27 @@ func TestStringContainer(t *testing.T) {
 			got := stringContainer(test.delimiter, test.values...)
 			if got != test.want {
 				t.Errorf("expected: %q, got: %q", test.want, got)
+			}
+		})
+	}
+}
+
+func TestSliceOfRunes(t *testing.T) {
+	tests := []struct {
+		name string
+		str  string
+		want []rune
+	}{
+		{name: "ASCII", str: "hello", want: []rune{'h', 'e', 'l', 'l', 'o'}},
+		{name: "empty", str: "", want: []rune{}},
+		{name: "russian", str: "привет", want: []rune{'п', 'р', 'и', 'в', 'е', 'т'}},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := sliceOfRunes(test.str)
+			if !slices.Equal(got, test.want) {
+				t.Errorf("expected: %v, got: %v", test.want, got)
 			}
 		})
 	}

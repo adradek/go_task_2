@@ -11,8 +11,8 @@
 // ```
 // 2. Определяет тип каждой переменной и выводит его на экран.
 // 3. Преобразует все переменные в строковый тип и объединяет их в одну строку.
-//============================ Done =============================
 // 4. Преобразовать эту строку в срез рун.
+//============================ Done =============================
 // 5. Захэшировать этот срез рун SHA256, добавив в середину соль "go-2024" и вывести результат.
 
 // * Напишите unit тесты к созданным функциям
@@ -47,6 +47,10 @@ func main() {
 	for _, v := range []any{d, o, h, f, s, b, z} {
 		fmt.Printf("Type: %s, value: %v\n", detectType(v), v)
 	}
+
+	container := stringContainer("", d, o, h, f, s, b, z)
+	fmt.Printf("String container: %s\n", container)
+	fmt.Printf("Slice of runes: %v\n", sliceOfRunes(container))
 }
 
 func detectType(arg any) string {
@@ -61,6 +65,6 @@ func stringContainer(delimiter string, args ...any) string {
 	return strings.Join(strValues, delimiter)
 }
 
-// func containIntoString(args ...any) {
-
-// }
+func sliceOfRunes(str string) []rune {
+	return []rune(str)
+}
