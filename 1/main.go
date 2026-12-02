@@ -36,38 +36,20 @@ import "fmt"
 
 func main() {
 	var d, o, h = 100, 0o100, 0x100
-	var f float64 = 1024.0
+	var f float64 = 1.4142
 	var s = "string 2048"
 	var b = true
 	var z complex64 = 1.1 + 2.2i
 
-	// fmt.Println(d, o, h, f, s, b, z)
-	detectType(d)
-	detectType(o)
-	detectType(h)
-	detectType(f)
-	detectType(s)
-	detectType(b)
-	detectType(z)
-}
-
-func detectType(arg any) {
-	// Решил не ограничиваться таким подходом, потому что нельзя сказать
-	// что здесь определяется тип
-	// fmt.Printf("Var of type %T has value %v", arg, arg)
-
-	switch arg := arg.(type) {
-	default:
-		fmt.Printf("unexpected type %T\n", arg)
-	case bool:
-		fmt.Printf("Type: bool, value: %t\n", arg)
-	case int:
-		fmt.Printf("Type: int, value: %d\n", arg)
-	case float64:
-		fmt.Printf("Type: float64, value: %g\n", arg)
-	case string:
-		fmt.Printf("Type: string, value: %q\n", arg)
-	case complex64:
-		fmt.Printf("Type: complex64, value: %v\n", arg)
+	for _, v := range []any{d, o, h, f, s, b, z} {
+		fmt.Printf("Type: %s, value: %v\n", detectType(v), v)
 	}
 }
+
+func detectType(arg any) string {
+	return fmt.Sprintf("%T", arg)
+}
+
+// func containIntoString(args ...any) {
+
+// }
