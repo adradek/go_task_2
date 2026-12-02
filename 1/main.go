@@ -1,41 +1,13 @@
-// ### Задание 1
-// Напишите программу на Go, которая:
-
-// 1. Создает несколько переменных различных типов данных:
-// ```
-// int (три числа в десятичной, восьмеричной и шеснадцатиричной системах)
-// float64
-// string
-// bool
-// complex64
-// ```
-// 2. Определяет тип каждой переменной и выводит его на экран.
-// 3. Преобразует все переменные в строковый тип и объединяет их в одну строку.
-// 4. Преобразовать эту строку в срез рун.
-//============================ Done =============================
-// 5. Захэшировать этот срез рун SHA256, добавив в середину соль "go-2024" и вывести результат.
-
-// * Напишите unit тесты к созданным функциям
-
-// Напишите main функцию, в которой протестируете весь вышеописанный функционал. Выведите результаты на экран.
-
-// Входные числа из пункта 1 могут быть:
-// ```
-// var numDecimal int = 42           // Десятичная система
-// var numOctal int = 052            // Восьмеричная система
-// var numHexadecimal int = 0x2A     // Шестнадцатиричная система
-// var pi float64 = 3.14             // Тип float64
-// var name string = "Golang"         // Тип string
-// var isActive bool = true           // Тип bool
-// var complexNum complex64 = 1 + 2i  // Тип complex64
-// ```
-
 package main
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"strings"
+	"unicode/utf8"
 )
+
+const salt = "go-2026"
 
 func main() {
 	var d, o, h = 100, 0o100, 0x100
@@ -49,8 +21,10 @@ func main() {
 	}
 
 	container := stringContainer("", d, o, h, f, s, b, z)
+	runes := sliceOfRunes(container)
 	fmt.Printf("String container: %s\n", container)
-	fmt.Printf("Slice of runes: %v\n", sliceOfRunes(container))
+	fmt.Printf("Slice of runes: %v\n", runes)
+	fmt.Printf("Sha256: %x\n", superHashsum(runes))
 }
 
 func detectType(arg any) string {
@@ -67,4 +41,14 @@ func stringContainer(delimiter string, args ...any) string {
 
 func sliceOfRunes(str string) []rune {
 	return []rune(str)
+}
+
+func superHashsum(original []rune) [32]byte {
+	l := len(original)
+	withSalt := make([]rune, 0, l+utf8.RuneCountInString(salt))
+	withSalt = append(withSalt, original[:l/2]...)
+	withSalt = append(withSalt, []rune(salt)...)
+	withSalt = append(withSalt, original[l/2:]...)
+
+	return sha256.Sum256([]byte(string(withSalt)))
 }

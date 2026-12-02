@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -70,6 +71,27 @@ func TestSliceOfRunes(t *testing.T) {
 		t.Run(test.name, func(t *testing.T) {
 			got := sliceOfRunes(test.str)
 			if !slices.Equal(got, test.want) {
+				t.Errorf("expected: %v, got: %v", test.want, got)
+			}
+		})
+	}
+}
+
+func TestSuperHashsum(t *testing.T) {
+	tests := []struct {
+		name string
+		str  string
+		want string
+	}{
+		{name: "ASCII", str: "hello", want: "6ad7e068b494dbf6cc3b5427f3dd0001b83e12cec380a53add616f3973460efc"},
+		{name: "empty", str: "", want: "0fe65296118843d75d9c21873fc00cdc30365ac3771d662252258f597d601a63"},
+		{name: "russian", str: "привет", want: "a3d861be0cb5a0679476e9357a7cf86a693ddb126a9ef43321e91149e992b6c4"},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			got := fmt.Sprintf("%x", superHashsum([]rune(test.str)))
+			if got != test.want {
 				t.Errorf("expected: %v, got: %v", test.want, got)
 			}
 		})
