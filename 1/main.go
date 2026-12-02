@@ -9,8 +9,8 @@
 // bool
 // complex64
 // ```
-//============================done=============================
 // 2. Определяет тип каждой переменной и выводит его на экран.
+//============================done=============================
 // 3. Преобразует все переменные в строковый тип и объединяет их в одну строку.
 // 4. Преобразовать эту строку в срез рун.
 // 5. Захэшировать этот срез рун SHA256, добавив в середину соль "go-2024" и вывести результат.
@@ -41,5 +41,33 @@ func main() {
 	var b = true
 	var z complex64 = 1.1 + 2.2i
 
-	fmt.Println(d, o, h, f, s, b, z)
+	// fmt.Println(d, o, h, f, s, b, z)
+	detectType(d)
+	detectType(o)
+	detectType(h)
+	detectType(f)
+	detectType(s)
+	detectType(b)
+	detectType(z)
+}
+
+func detectType(arg any) {
+	// Решил не ограничиваться таким подходом, потому что нельзя сказать
+	// что здесь определяется тип
+	// fmt.Printf("Var of type %T has value %v", arg, arg)
+
+	switch arg := arg.(type) {
+	default:
+		fmt.Printf("unexpected type %T\n", arg)
+	case bool:
+		fmt.Printf("Type: bool, value: %t\n", arg)
+	case int:
+		fmt.Printf("Type: int, value: %d\n", arg)
+	case float64:
+		fmt.Printf("Type: float64, value: %g\n", arg)
+	case string:
+		fmt.Printf("Type: string, value: %q\n", arg)
+	case complex64:
+		fmt.Printf("Type: complex64, value: %v\n", arg)
+	}
 }
