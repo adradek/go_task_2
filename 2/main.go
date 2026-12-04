@@ -16,9 +16,9 @@ import (
 
 // 3. Напишите функцию addElements, которая принимает слайс и число. Функция должна добавлять это число в конец слайса и возвращать новый слайс.
 
-// ------------------------- Done ------------------------
-
 // 4. Напишите функцию copySlice, которая принимает слайс и возвращает его копию. Убедитесь, что изменения в оригинальном слайсе не влияют на его копию.
+
+// ------------------------- Done ------------------------
 
 // 5. Напишите функцию removeElement, которая принимает слайс и индекс элемента, который нужно удалить. Функция должна возвращать новый слайс без элемента по указанному индексу.
 
@@ -42,6 +42,16 @@ func main() {
 	newValue := 777
 	appended := addElements(originalSlice, newValue)
 	fmt.Printf("With added value (%d): %v\n", newValue, appended)
+
+	copy := copySlice(originalSlice)
+	fmt.Println()
+	fmt.Printf("Orig slice: %v, copy: %v, equality: %t\n", originalSlice, copy,
+		slices.Equal(originalSlice, copy))
+	copy[0]++
+	fmt.Println("Changing copy slice...")
+	fmt.Printf("Orig slice: %v, copy: %v, equality: %t\n", originalSlice, copy,
+		slices.Equal(originalSlice, copy))
+
 }
 
 func sliceOfRandomInts(length, min, max int) ([]int, error) {
@@ -71,5 +81,9 @@ func sliceExample(orig []int) []int {
 }
 
 func addElements(orig []int, value int) []int {
-	return append(slices.Clone(orig), value)
+	return append(copySlice(orig), value)
+}
+
+func copySlice(orig []int) []int {
+	return slices.Clone(orig)
 }
