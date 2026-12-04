@@ -142,3 +142,47 @@ func TestCopySlice(t *testing.T) {
 		})
 	}
 }
+
+func TestRemoveElement(t *testing.T) {
+	tests := []struct {
+		name    string
+		orig    []int
+		index   int
+		want    []int
+		wantErr bool
+	}{
+		{name: "regular", orig: []int{1, 2, 3, 4, 5}, index: 3, want: []int{1, 2, 3, 5}, wantErr: false},
+		{name: "empty", orig: []int{}, index: 0, want: nil, wantErr: true},
+		{name: "nil", orig: nil, index: 0, want: nil, wantErr: true},
+		{name: "negative index", orig: []int{1, 2}, index: -1, want: nil, wantErr: true},
+		{name: "large index", orig: []int{1, 2}, index: 4, want: nil, wantErr: true},
+		{name: "single element", orig: []int{1}, index: 0, want: []int{}, wantErr: false},
+		{name: "edge: first element", orig: []int{1, 2, 3}, index: 0, want: []int{2, 3}, wantErr: false},
+		{name: "edge: last element", orig: []int{1, 2, 3}, index: 2, want: []int{1, 2}, wantErr: false},
+		{name: "edge: index = len", orig: []int{1, 2, 3}, index: 3, want: nil, wantErr: true},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			copy := slices.Clone(test.orig)
+			got, err := removeElement(test.orig, test.index)
+
+			if test.wantErr && err == nil {
+				t.Errorf("Error was expected, but got nil")
+			}
+			if !test.wantErr && err != nil {
+				t.Errorf("Error was not expected, but got %v", err)
+			}
+			if !slices.Equal(got, test.want) {
+				t.Errorf("Wrong result! Got %v, expected: %v", got, test.want)
+			}
+
+			if len(got) > 0 {
+				got[0] += 1
+			}
+			if !slices.Equal(test.orig, copy) {
+				t.Errorf("Original slice must not change, but it does. Expected: %v, got: %v", copy, test.orig)
+			}
+		})
+	}
+}
