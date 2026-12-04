@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 func TestSliceOfRandomInts(t *testing.T) {
 	tests := []struct {
@@ -41,6 +44,38 @@ func TestSliceOfRandomInts(t *testing.T) {
 				if value < test.min || value > test.max {
 					t.Errorf("got[%d] = %d, expected a value in [%d, %d]", i, value, test.min, test.max)
 				}
+			}
+		})
+	}
+}
+
+func TestSliceExample(t *testing.T) {
+	tests := []struct {
+		name string
+		orig []int
+		want []int
+	}{
+		{name: "just regular slice", orig: []int{1, 2, 3, 4, 5, 6, 7, 8}, want: []int{2, 4, 6, 8}},
+		{name: "epmty", orig: []int{}, want: []int{}},
+		{name: "odds only", orig: []int{1, 3, 5, 7}, want: []int{}},
+		{name: "even only", orig: []int{2, 4, 6, 8}, want: []int{2, 4, 6, 8}},
+		{name: "with zeros and negatives", orig: []int{-2, -3, 0, 5, 8}, want: []int{-2, 0, 8}},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			copy := slices.Clone(test.orig)
+			got := sliceExample(test.orig)
+
+			if !slices.Equal(got, test.want) {
+				t.Errorf("got %v, expected: %v", got, test.want)
+			}
+
+			if len(got) > 0 {
+				got[0] += 1
+			}
+			if !slices.Equal(test.orig, copy) {
+				t.Errorf("Original slice must not change, but it does. Expected: %v, got: %v", copy, test.orig)
 			}
 		})
 	}

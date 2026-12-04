@@ -11,9 +11,9 @@ import (
 // 1. Создайте слайс целых чисел originalSlice, содержащий 10 произвольных значений, которые генерируются случайным
 // образом (при каждом запуске должны получаться новые значения)
 
-// ------------------------- Done ------------------------
-
 // 2. Напишите функцию sliceExample, которая принимает слайс и возвращает новый слайс, содержащий только четные числа из исходного слайса.
+
+// ------------------------- Done ------------------------
 
 // 3. Напишите функцию addElements, которая принимает слайс и число. Функция должна добавлять это число в конец слайса и возвращать новый слайс.
 
@@ -34,6 +34,9 @@ func main() {
 		log.Fatalf("sliceOfRandomInts returned error: %v", err)
 	}
 	fmt.Printf("Random slice: %v\n", originalSlice)
+
+	evenValues := sliceExample(originalSlice)
+	fmt.Printf("Only even elements: %v\n", evenValues)
 }
 
 func sliceOfRandomInts(length, min, max int) ([]int, error) {
@@ -49,4 +52,15 @@ func sliceOfRandomInts(length, min, max int) ([]int, error) {
 		result = append(result, min+rand.IntN(max-min+1))
 	}
 	return result, nil
+}
+
+// selecting only even values
+func sliceExample(orig []int) []int {
+	selected := make([]int, 0, len(orig))
+	for _, v := range orig {
+		if v&1 == 0 {
+			selected = append(selected, v)
+		}
+	}
+	return selected
 }
