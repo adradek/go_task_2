@@ -80,3 +80,35 @@ func TestSliceExample(t *testing.T) {
 		})
 	}
 }
+
+func TestAddElements(t *testing.T) {
+	tests := []struct {
+		name  string
+		orig  []int
+		value int
+		want  []int
+	}{
+		{name: "regular", orig: []int{1, 2, 3}, value: 5, want: []int{1, 2, 3, 5}},
+		{name: "empty", orig: []int{}, value: 5, want: []int{5}},
+		{name: "nil", orig: nil, value: 5, want: []int{5}},
+		{name: "with large capacity", orig: make([]int, 3, 10), value: 5, want: []int{0, 0, 0, 5}},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			copy := slices.Clone(test.orig)
+			got := addElements(test.orig, test.value)
+
+			if !slices.Equal(got, test.want) {
+				t.Errorf("got %v, expected: %v", got, test.want)
+			}
+
+			if len(got) > 0 {
+				got[0] += 1
+			}
+			if !slices.Equal(test.orig, copy) {
+				t.Errorf("Original slice must not change, but it does. Expected: %v, got: %v", copy, test.orig)
+			}
+		})
+	}
+}

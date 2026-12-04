@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"math/rand/v2"
+	"slices"
 )
 
 // #### Задание 2
@@ -13,9 +14,9 @@ import (
 
 // 2. Напишите функцию sliceExample, которая принимает слайс и возвращает новый слайс, содержащий только четные числа из исходного слайса.
 
-// ------------------------- Done ------------------------
-
 // 3. Напишите функцию addElements, которая принимает слайс и число. Функция должна добавлять это число в конец слайса и возвращать новый слайс.
+
+// ------------------------- Done ------------------------
 
 // 4. Напишите функцию copySlice, которая принимает слайс и возвращает его копию. Убедитесь, что изменения в оригинальном слайсе не влияют на его копию.
 
@@ -37,6 +38,10 @@ func main() {
 
 	evenValues := sliceExample(originalSlice)
 	fmt.Printf("Only even elements: %v\n", evenValues)
+
+	newValue := 777
+	appended := addElements(originalSlice, newValue)
+	fmt.Printf("With added value (%d): %v\n", newValue, appended)
 }
 
 func sliceOfRandomInts(length, min, max int) ([]int, error) {
@@ -63,4 +68,8 @@ func sliceExample(orig []int) []int {
 		}
 	}
 	return selected
+}
+
+func addElements(orig []int, value int) []int {
+	return append(slices.Clone(orig), value)
 }
