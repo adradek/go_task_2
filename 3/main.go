@@ -26,6 +26,11 @@ type StringIntMap struct {
 	storage map[string]int
 }
 
+func (x *StringIntMap) Get(key string) (value int, ok bool) {
+	value, ok = x.storage[key]
+	return
+}
+
 func (x *StringIntMap) Add(key string, val int) {
 	if x.storage == nil {
 		x.storage = make(map[string]int)

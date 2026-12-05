@@ -61,6 +61,37 @@ func TestRemove(t *testing.T) {
 	}
 }
 
+func TestGet(t *testing.T) {
+	tests := []struct {
+		name    string
+		storage state
+		key     string
+		want    int
+		wantOk  bool
+	}{
+		{name: "regular", storage: state{"one": 1, "two": 2}, key: "two", want: 2, wantOk: true},
+		{name: "not found", storage: state{"one": 1, "two": 2}, key: "three", want: 0, wantOk: false},
+		{name: "empty", storage: state{}, key: "three", want: 0, wantOk: false},
+		{name: "nil", storage: nil, key: "three", want: 0, wantOk: false},
+		{name: "legal zero", storage: state{"zero": 0}, key: "zero", want: 0, wantOk: true},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			p := new(StringIntMap)
+			p.storage = test.storage
+
+			got, ok := p.Get(test.key)
+			if got != test.want {
+				t.Errorf("expected: %v, got: %v", test.want, got)
+			}
+			if ok != test.wantOk {
+				t.Errorf("expected ok to be: %v, got: %v", test.wantOk, ok)
+			}
+		})
+	}
+}
+
 func TestCopy(t *testing.T) {
 	tests := []struct {
 		name    string
