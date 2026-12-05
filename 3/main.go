@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"maps"
+)
 
 // #### Задание 3
 
@@ -32,6 +35,10 @@ func (x *StringIntMap) Add(key string, val int) {
 
 func (x *StringIntMap) Remove(key string) {
 	delete(x.storage, key)
+}
+
+func (x *StringIntMap) Copy() map[string]int {
+	return maps.Clone(x.storage)
 }
 
 func main() {
