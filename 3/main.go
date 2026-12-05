@@ -30,6 +30,10 @@ func (x *StringIntMap) Add(key string, val int) {
 	x.storage[key] = val
 }
 
+func (x *StringIntMap) Remove(key string) {
+	delete(x.storage, key)
+}
+
 func main() {
 	p := new(StringIntMap)
 	p.Add("hello", 0)
