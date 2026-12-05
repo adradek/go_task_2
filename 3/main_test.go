@@ -92,6 +92,33 @@ func TestGet(t *testing.T) {
 	}
 }
 
+func TestExists(t *testing.T) {
+	tests := []struct {
+		name    string
+		storage state
+		key     string
+		want    bool
+	}{
+		{name: "regular", storage: state{"one": 1, "two": 2}, key: "two", want: true},
+		{name: "not found", storage: state{"one": 1, "two": 2}, key: "three", want: false},
+		{name: "empty", storage: state{}, key: "three", want: false},
+		{name: "nil", storage: nil, key: "three", want: false},
+		{name: "legal zero", storage: state{"zero": 0}, key: "zero", want: true},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			p := new(StringIntMap)
+			p.storage = test.storage
+
+			got := p.Exists(test.key)
+			if got != test.want {
+				t.Errorf("expected: %v, got: %v", test.want, got)
+			}
+		})
+	}
+}
+
 func TestCopy(t *testing.T) {
 	tests := []struct {
 		name    string
