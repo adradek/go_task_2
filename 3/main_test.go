@@ -60,3 +60,37 @@ func TestRemove(t *testing.T) {
 		})
 	}
 }
+
+func TestCopy(t *testing.T) {
+	tests := []struct {
+		name    string
+		initial state
+		want    state
+	}{
+		{name: "regular", initial: state{"one": 1, "two": 2}, want: state{"one": 1, "two": 2}},
+		{name: "empty", initial: state{}, want: state{}},
+		{name: "nil", initial: nil, want: nil},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			p := new(StringIntMap)
+			p.storage = test.initial
+
+			copy := p.Copy()
+			if !maps.Equal(copy, test.want) {
+				t.Errorf("expected: %v, got: %v", test.want, copy)
+			}
+
+			if p.storage == nil {
+				return
+			}
+
+			newKey := "something_new"
+			copy[newKey] = 100
+			if _, ok := p.storage[newKey]; ok {
+				t.Errorf("Copy should be independant piece of data, but is not")
+			}
+		})
+	}
+}
